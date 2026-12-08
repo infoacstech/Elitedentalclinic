@@ -34,27 +34,29 @@ export const DoctorProfile: React.FC<DoctorProfileProps> = ({ currentLang }) => 
         {/* Doctor Main Card Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white rounded-2xl p-6 sm:p-8 shadow-xl border border-slate-200">
           
-          {/* Left Column: Photo / Visual Frame */}
-          <div className="lg:col-span-5 relative">
-            <div className="relative rounded-2xl overflow-hidden border-4 border-sky-100 shadow-md">
-              <img
-                src={doctorDetails.photoUrl}
-                alt="Dr. Ankita Amar Goklani - Consultant Oral Physician and Dental Surgeon"
-                className="w-full h-[380px] object-cover object-top"
-                referrerPolicy="no-referrer"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
+          {doctorDetails.photoUrl ? (
+            /* Left Column: Photo / Visual Frame */
+            <div className="lg:col-span-5 relative">
+              <div className="relative rounded-2xl overflow-hidden border-4 border-sky-100 shadow-md">
+                <img
+                  src={doctorDetails.photoUrl}
+                  alt="Dr. Ankita Amar Goklani - Consultant Oral Physician and Dental Surgeon"
+                  className="w-full h-[380px] object-cover object-top"
+                  referrerPolicy="no-referrer"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
 
-              <div className="absolute bottom-4 left-4 right-4 text-white p-3 bg-slate-900/80 backdrop-blur-md rounded-xl border border-white/10">
-                <p className="text-xs font-bold text-teal-300 uppercase tracking-wider">{t.regNoLabel}</p>
-                <p className="text-sm font-extrabold text-white">{currentLang === 'en' ? doctorDetails.name : doctorDetails.marathiName}</p>
-                <p className="text-xs text-sky-200 truncate">{doctorDetails.exRole}</p>
+                <div className="absolute bottom-4 left-4 right-4 text-white p-3 bg-slate-900/80 backdrop-blur-md rounded-xl border border-white/10">
+                  <p className="text-xs font-bold text-teal-300 uppercase tracking-wider">{t.regNoLabel}</p>
+                  <p className="text-sm font-extrabold text-white">{currentLang === 'en' ? doctorDetails.name : doctorDetails.marathiName}</p>
+                  <p className="text-xs text-sky-200 truncate">{doctorDetails.exRole}</p>
+                </div>
               </div>
             </div>
-          </div>
+          ) : null}
 
-          {/* Right Column: Qualifications & Academic Background */}
-          <div className="lg:col-span-7 space-y-6">
+          {/* Bio & Specialty Column */}
+          <div className={doctorDetails.photoUrl ? "lg:col-span-7 space-y-6" : "lg:col-span-7 space-y-6"}>
             
             <div>
               <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2">
@@ -66,36 +68,38 @@ export const DoctorProfile: React.FC<DoctorProfileProps> = ({ currentLang }) => 
               </p>
             </div>
 
-            {/* Qualifications Timeline Box */}
-            <div className="space-y-3 bg-sky-50/60 p-4 rounded-xl border border-sky-200/70">
-              <h4 className="text-xs font-bold text-sky-900 uppercase tracking-wider flex items-center gap-1.5">
-                <GraduationCap className="w-4 h-4 text-teal-600" />
-                <span>{currentLang === 'en' ? "Degrees & Academic Honors" : "पदव्या व विशेष पात्रता"}</span>
-              </h4>
+            {doctorDetails.photoUrl && (
+              /* Qualifications Timeline Box when photo is shown */
+              <div className="space-y-3 bg-sky-50/60 p-4 rounded-xl border border-sky-200/70">
+                <h4 className="text-xs font-bold text-sky-900 uppercase tracking-wider flex items-center gap-1.5">
+                  <GraduationCap className="w-4 h-4 text-teal-600" />
+                  <span>{currentLang === 'en' ? "Degrees & Academic Honors" : "पदव्या व विशेष पात्रता"}</span>
+                </h4>
 
-              <div className="space-y-2.5 text-xs sm:text-sm text-slate-800 font-medium">
-                <div className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
-                  <div>
-                    <span className="font-bold text-slate-900">B.D.S</span> — C.S.M.S.S Dental College, Aurangabad
+                <div className="space-y-2.5 text-xs sm:text-sm text-slate-800 font-medium">
+                  <div className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
+                    <div>
+                      <span className="font-bold text-slate-900">B.D.S</span> — C.S.M.S.S Dental College, Aurangabad
+                    </div>
                   </div>
-                </div>
 
-                <div className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
-                  <div>
-                    <span className="font-bold text-slate-900">M.D.S</span> — Govt. Dental College & Hospital, Chh. Sambhaji Nagar
+                  <div className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
+                    <div>
+                      <span className="font-bold text-slate-900">M.D.S</span> — Govt. Dental College & Hospital, Chh. Sambhaji Nagar
+                    </div>
                   </div>
-                </div>
 
-                <div className="flex items-start gap-2.5">
-                  <Building className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
-                  <div>
-                    <span className="font-bold text-slate-900">Ex-Assistant Professor</span> — Ghati Hospital, Chh. Sambhaji Nagar
+                  <div className="flex items-start gap-2.5">
+                    <Building className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                    <div>
+                      <span className="font-bold text-slate-900">Ex-Assistant Professor</span> — Ghati Hospital, Chh. Sambhaji Nagar
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
+            )}
 
             {/* Core Values / Specialty Badges */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -116,6 +120,41 @@ export const DoctorProfile: React.FC<DoctorProfileProps> = ({ currentLang }) => 
             </div>
 
           </div>
+
+          {!doctorDetails.photoUrl && (
+            /* Right Column: Qualifications & Credentials when photo is removed */
+            <div className="lg:col-span-5 space-y-4">
+              <div className="space-y-3 bg-sky-50/70 p-5 rounded-xl border border-sky-200/80">
+                <h4 className="text-xs font-bold text-sky-900 uppercase tracking-wider flex items-center gap-1.5">
+                  <GraduationCap className="w-4 h-4 text-teal-600" />
+                  <span>{currentLang === 'en' ? "Degrees & Academic Honors" : "पदव्या व विशेष पात्रता"}</span>
+                </h4>
+
+                <div className="space-y-3 text-xs sm:text-sm text-slate-800 font-medium">
+                  <div className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
+                    <div>
+                      <span className="font-bold text-slate-900">B.D.S</span> — C.S.M.S.S Dental College, Aurangabad
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
+                    <div>
+                      <span className="font-bold text-slate-900">M.D.S</span> — Govt. Dental College & Hospital, Chh. Sambhaji Nagar
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-2.5">
+                    <Building className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                    <div>
+                      <span className="font-bold text-slate-900">Ex-Assistant Professor</span> — Ghati Hospital, Chh. Sambhaji Nagar
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
 
         </div>
 

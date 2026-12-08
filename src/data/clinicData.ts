@@ -17,7 +17,7 @@ export const doctorDetails: DoctorInfo = {
   exRole: "Ex-Assistant Professor, Ghati Hospital, Chh. Sambhaji Nagar",
   bio: "Dr. Ankita Amar Goklani brings years of expert academic and clinical experience from Government Dental College and Ghati Hospital. She specializes in diagnosis, advanced painless root canal therapy, digital radiography, ceramic restorations, and pediatric dentistry. Her mission is to provide world-class, sterile, and affordable dental care in Chhatrapati Sambhajinagar.",
   bioMarathi: "डॉ. अंकिता अमर गोकलानी यांना शासकीय दंत महाविद्यालय आणि घाटी रुग्णालयातील प्रदीर्घ वैद्यकीय व अध्यापनाचा अनुभव आहे. त्या ओरल फिजिशन व डेंटल सर्जन म्हणून रूट कॅनाल, डिजिटल एक्स-रे, कॅप्स/क्राउन्स आणि लहान मुलांच्या दातांच्या उपचारात तज्ज्ञ आहेत.",
-  photoUrl: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=800",
+  photoUrl: "",
   experienceYears: 12
 };
 
